@@ -1,7 +1,7 @@
 ---
 title: "mb-project-docs"
 doc-id: "mb-c9d1d31b"
-updated: "2026-12-13"
+updated: "2026-12-14"
 ---
 
 # mb-project-docs
@@ -25,7 +25,7 @@ Files, per repository:
 4. **Small edits.** Never overwrite a file without saying so. Change only the lines that are wrong or new. The explainer changes only where a decision changed, and is never regenerated.
 5. **Never write `AGENTS.md` or `agents.md`.** The reference file is the draft of it. The developer's terminal block copies it (Step 7).
 6. **Never touch `.gitignore`.** Never run a Git command that changes anything. Read-only `git status`, `git log` and `git diff` are allowed.
-7. **A policy block stops the run.** Report the exact block, hand the developer the exact grant line, and wait. The two formats are `mg-grant --path <folder> --count N` and `net-grant --domain <domain> --count NN`. Never run a grant or any permission-altering command yourself. No grant exists for Git.
+7. **A block stops the run.** When Claude Code's permission rules or sandbox block an action, report the exact block and wait. A write outside the project goes through the file tools, and the developer approves or denies it with the app's button. Never change a permission or sandbox setting yourself. No approval exists for Git.
 8. **One approval.** Nothing is written before the developer approves the presentation of Step 6. At close-out, that approval is the close-out gate.
 
 ---
@@ -38,6 +38,8 @@ Run `git rev-parse --show-toplevel` and match the folder name:
 
 | Project | Documentation repository | Code repositories |
 |---|---|---|
+| `mb-1-fda` | `mb-1-fda-project-library` (`C:\dev\dev-mb-1-fda\mb-1-fda-project-library`) | `mb-1-fda-app1` (`C:\dev\dev-mb-1-fda\mb-1-fda-app1`), `mb-1-fda-app3` (`C:\dev\dev-mb-1-fda\mb-1-fda-app3`) |
+| `mb-2-subs` | `mb-2-subs-project-library` (`C:\dev\dev-mb-2-subs\mb-2-subs-project-library`) | `mb-2-subs-app1` (`C:\dev\dev-mb-2-subs\mb-2-subs-app1`), `mb-2-subs-app3` (`C:\dev\dev-mb-2-subs\mb-2-subs-app3`) |
 | `mb-3-cs` | `mb-3-cs-project-library` (`C:\dev\dev-mb-3-cs\mb-3-cs-project-library`) | `mb-3-cs-app1` (`C:\dev\dev-mb-3-cs\mb-3-cs-app1`), `mb-3-cs-app3` (`C:\dev\dev-mb-3-cs\mb-3-cs-app3`) |
 | `mb-4-ecom` | `mb-4-ecom-project-library` (`C:\dev\dev-mb-4-ecom\mb-4-ecom-project-library`) | `mb-4-ecom-app1` (`C:\dev\dev-mb-4-ecom\mb-4-ecom-app1`), `mb-4-ecom-app3` (`C:\dev\dev-mb-4-ecom\mb-4-ecom-app3`) |
 | `pdlf` | `pdlf` (`C:\pdlf`) | none |
@@ -58,7 +60,7 @@ The current repository is the one whose folder you are in. The code repositories
 - Whichever of the three files and the README exist in the destination, in full.
 - The repository's `AGENTS.md` or `agents.md`, if it exists.
 - `C:\mybizz\mybizz-os-docs\os-reference-docs\repo-organization.md`. It holds paths, GitHub repositories and GBrain sources. The three files point to it and never repeat it.
-- The work of the current session, and the real state of the repository (files, `opencode.json`, agent role files, commands folder, installed tools).
+- The work of the current session, and the real state of the repository (files, the Claude Code workspace settings of the project, agent role files, installed tools).
 
 ### Step 4 — Validate and collect
 
@@ -72,7 +74,7 @@ The current repository is the one whose folder you are in. The code repositories
 
 Draft only the changes. Each file must pass its stray-line test from the specification before it is presented.
 
-- **Config:** identity (project, slug, repository type, status), the repositories (a pointer to `repo-organization`, with one sentence saying what it holds), agent setup (`opencode.json`, role files, commands folder, the `AGENTS.md` file), installed tools, key documents, open items.
+- **Config:** identity (project, slug, repository type, status), the repositories (a pointer to `repo-organization`, with one sentence saying what it holds), agent setup (the Claude Code workspace settings, role files, the `AGENTS.md` file), installed tools, key documents, open items.
 - **Reference:** imperative rules, exact commands, procedures as ordered steps, a closing "Do not" list.
 - **Explainer:** what the project is; what it can do; what it is for, good for and not for; why it is built this way; open questions framed as why they matter.
 - **README:**
