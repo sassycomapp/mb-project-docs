@@ -1,7 +1,7 @@
 ---
 title: "mb-project-docs"
 doc-id: "mb-c9d1d31b"
-updated: "2026-12-14"
+updated: "2026-12-23"
 ---
 
 # mb-project-docs
@@ -11,7 +11,7 @@ Keeps the three canonical files of the project you are working in current, and t
 Files, per repository:
 
 - `{slug}-config.md` — state only.
-- `{slug}-reference.md` — execution. At close-out its body becomes the repository's `AGENTS.md`, and the reference file is then deleted.
+- `{slug}-reference.md` — execution. At close-out its body becomes the repository's `AGENTS.md`, and the reference file is then deleted. In a code repository it stays as the reference file: an app folder has no `AGENTS.md`.
 - `{slug}-explainer.md` — what the project is, what it is for, why it is built this way.
 - `README.md` — a brief summary and pointers to the three files as required reading.
 
@@ -80,7 +80,7 @@ Draft only the changes. Each file must pass its stray-line test from the specifi
 - **README:**
   - Missing: create it with a title, a summary of three to five lines (from the explainer's first section) and a "Required reading" list.
   - Present: keep its content, bring the summary up to date, and add or correct the "Required reading" list.
-  - The list names the config, `AGENTS.md` and the explainer. In a documentation repository write each as `[[name]]`. In a code repository write relative paths (`theme/assets/docs/appN/{slug}-config.md`), because no commit hook converts links there.
+  - The list names the config, `AGENTS.md` (in a code repository, the reference file) and the explainer. In a documentation repository write each as `[[name]]`. In a code repository write relative paths (`theme/assets/docs/appN/{slug}-config.md`), because no commit hook converts links there.
 
 ### Step 6 — Present, then stop
 
@@ -96,7 +96,7 @@ Wait for the approval. The developer may correct anything; apply corrections exa
 ### Step 7 — After the approval
 
 1. Write config, explainer and the README to the destination. Write the reference file to the destination.
-2. Hand the developer this line for the terminal. It copies the reference over the repository's agent file, keeps that file's own frontmatter, saves the old file in `~/backups`, and then deletes the reference file:
+2. In a documentation repository only, hand the developer this line for the terminal. It copies the reference over the repository's agent file, keeps that file's own frontmatter, saves the old file in `~/backups`, and then deletes the reference file:
 
 ```
 bash /mnt/c/mybizz/scripts/agents-from-reference.sh "<full path of the reference file>" "<full path of AGENTS.md or agents.md>"
