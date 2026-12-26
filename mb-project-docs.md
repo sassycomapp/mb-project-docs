@@ -1,7 +1,7 @@
 ---
 title: "mb-project-docs"
 doc-id: "mb-c9d1d31b"
-updated: "2026-12-23"
+updated: "2026-12-26"
 ---
 
 # mb-project-docs
@@ -42,9 +42,10 @@ Run `git rev-parse --show-toplevel` and match the folder name:
 | `mb-2-subs` | `mb-2-subs-project-library` (`C:\dev\dev-mb-2-subs\mb-2-subs-project-library`) | `mb-2-subs-app1` (`C:\dev\dev-mb-2-subs\mb-2-subs-app1`), `mb-2-subs-app3` (`C:\dev\dev-mb-2-subs\mb-2-subs-app3`) |
 | `mb-3-cs` | `mb-3-cs-project-library` (`C:\dev\dev-mb-3-cs\mb-3-cs-project-library`) | `mb-3-cs-app1` (`C:\dev\dev-mb-3-cs\mb-3-cs-app1`), `mb-3-cs-app3` (`C:\dev\dev-mb-3-cs\mb-3-cs-app3`) |
 | `mb-4-ecom` | `mb-4-ecom-project-library` (`C:\dev\dev-mb-4-ecom\mb-4-ecom-project-library`) | `mb-4-ecom-app1` (`C:\dev\dev-mb-4-ecom\mb-4-ecom-app1`), `mb-4-ecom-app3` (`C:\dev\dev-mb-4-ecom\mb-4-ecom-app3`) |
+| `mb-5-mgmt` | `mb-5-mgmt-project-library` (`C:\dev\dev-mb-5-mgmt\mb-5-mgmt-project-library`) | `mb-5-mgmt` (`C:\dev\dev-mb-5-mgmt\mb-5-mgmt`) |
 | `pdlf` | `pdlf` (`C:\pdlf`) | none |
 
-The current repository is the one whose folder you are in. The code repositories are the project's App 1 (its development workspace) and App 3. `N` is the app's number: 1 or 3. The `{slug}` is the project name from the first column. If the folder is not in this table: STOP, status BLOCKED, say that the folder is not a covered project.
+The current repository is the one whose folder you are in. The code repositories are the project's App 1 (its development workspace) and App 3, and for `mb-5-mgmt` its one app, App 5. `N` is the app's number: 1, 3 or 5. The `{slug}` is the project name from the first column. If the folder is not in this table: STOP, status BLOCKED, say that the folder is not a covered project.
 
 ### Step 2 — Destination
 
