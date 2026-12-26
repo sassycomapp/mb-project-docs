@@ -8,10 +8,10 @@ updated: "2026-12-26"
 
 Keeps the three canonical files of the project you are working in current, and the README that points to them. Governing specification for what each file holds: `C:\mybizz\mybizz-config-docs\mb-sysdoc-creator\doc-suite-specification.md`. This skill does not improvise a different structure.
 
-Files, per repository:
+Files, one set per project, in its documentation repository:
 
 - `{slug}-config.md` — state only.
-- `{slug}-reference.md` — execution. At close-out its body becomes the repository's `AGENTS.md`, and the reference file is then deleted. In a code repository it stays as the reference file: an app folder has no `AGENTS.md`.
+- `{slug}-reference.md` — execution. At close-out its body becomes the repository's `AGENTS.md`, and the reference file is then deleted.
 - `{slug}-explainer.md` — what the project is, what it is for, why it is built this way.
 - `README.md` — a brief summary and pointers to the three files as required reading.
 
@@ -24,9 +24,10 @@ Files, per repository:
 3. **One fact, one home.** Config holds state, reference holds execution, explainer holds reasoning. A fact written in two of them is an error.
 4. **Small edits.** Never overwrite a file without saying so. Change only the lines that are wrong or new. The explainer changes only where a decision changed, and is never regenerated.
 5. **Never write `AGENTS.md` or `agents.md`.** The reference file is the draft of it. The developer's terminal block copies it (Step 7).
-6. **Never touch `.gitignore`.** Never run a Git command that changes anything. Read-only `git status`, `git log` and `git diff` are allowed.
-7. **A block stops the run.** When Claude Code's permission rules or sandbox block an action, report the exact block and wait. A write outside the project goes through the file tools, and the developer approves or denies it with the app's button. Never change a permission or sandbox setting yourself. No approval exists for Git.
-8. **One approval.** Nothing is written before the developer approves the presentation of Step 6. At close-out, that approval is the close-out gate.
+6. **Never write in a code repository.** An app's `theme\assets` folder is public: anyone with the link can open a file in it. What a session learned about an app goes into the project's files in the documentation repository.
+7. **Never touch `.gitignore`.** Never run a Git command that changes anything. Read-only `git status`, `git log` and `git diff` are allowed.
+8. **A block stops the run.** When Claude Code's permission rules or sandbox block an action, report the exact block and wait. A write outside the project goes through the file tools, and the developer approves or denies it with the app's button. Never change a permission or sandbox setting yourself. No approval exists for Git.
+9. **One approval.** Nothing is written before the developer approves the presentation of Step 6. At close-out, that approval is the close-out gate.
 
 ---
 
@@ -45,15 +46,11 @@ Run `git rev-parse --show-toplevel` and match the folder name:
 | `mb-5-mgmt` | `mb-5-mgmt-project-library` (`C:\dev\dev-mb-5-mgmt\mb-5-mgmt-project-library`) | `mb-5-mgmt` (`C:\dev\dev-mb-5-mgmt\mb-5-mgmt`) |
 | `pdlf` | `pdlf` (`C:\pdlf`) | none |
 
-The current repository is the one whose folder you are in. The code repositories are the project's App 1 (its development workspace) and App 3, and for `mb-5-mgmt` its one app, App 5. `N` is the app's number: 1, 3 or 5. The `{slug}` is the project name from the first column. If the folder is not in this table: STOP, status BLOCKED, say that the folder is not a covered project.
+The current repository is the one whose folder you are in; it tells you the project. The code repositories are the project's App 1 (its development workspace) and App 3, and for `mb-5-mgmt` its one app, App 5. The `{slug}` is the project name from the first column. If the folder is not in this table: STOP, status BLOCKED, say that the folder is not a covered project.
 
 ### Step 2 — Destination
 
-- **Documentation repository:** the repository root.
-- **Code repository:** the destination is `theme\assets\docs\appN`.
-  - `anvil.yaml` is missing at the repository root: the Anvil code repository does not exist. STOP. Tell the developer that the Anvil app must be created in Anvil first, then end the run with status BLOCKED. Create nothing.
-  - `theme\assets\docs\appN` is missing: STOP. Never create it locally: Anvil carries a folder under `theme\assets` only when it was first uploaded through Anvil. Give the developer the one-time setup: (1) on the hard drive, create a folder named `appN` (the app's number) holding one file, `pilot-doc.txt`; (2) in the Anvil editor, open Assets, create the folder `docs` if it is missing, and upload the `appN` folder into it with Add asset > Upload folder; (3) pull the code repository; (4) delete the folder from the hard drive. End the run with status BLOCKED. Create nothing.
-  - Never remove `pilot-doc.txt` from `theme\assets\docs\appN`: it keeps the folder alive in Anvil.
+The destination is the root of the project's documentation repository, from the table of Step 1, whichever of the project's repositories the session is in. If that folder is missing: STOP, status BLOCKED. Create nothing.
 
 ### Step 3 — Read
 
@@ -81,7 +78,7 @@ Draft only the changes. Each file must pass its stray-line test from the specifi
 - **README:**
   - Missing: create it with a title, a summary of three to five lines (from the explainer's first section) and a "Required reading" list.
   - Present: keep its content, bring the summary up to date, and add or correct the "Required reading" list.
-  - The list names the config, `AGENTS.md` (in a code repository, the reference file) and the explainer. In a documentation repository write each as `[[name]]`. In a code repository write relative paths (`theme/assets/docs/appN/{slug}-config.md`), because no commit hook converts links there.
+  - The list names the config, `AGENTS.md` and the explainer, each written as `[[name]]`.
 
 ### Step 6 — Present, then stop
 
@@ -97,14 +94,14 @@ Wait for the approval. The developer may correct anything; apply corrections exa
 ### Step 7 — After the approval
 
 1. Write config, explainer and the README to the destination. Write the reference file to the destination.
-2. In a documentation repository only, hand the developer this line for the terminal. It copies the reference over the repository's agent file, keeps that file's own frontmatter, saves the old file in `~/backups`, and then deletes the reference file:
+2. Hand the developer this line for the terminal. It copies the reference over the repository's agent file, keeps that file's own frontmatter, saves the old file in `~/backups`, and then deletes the reference file:
 
 ```
 bash /mnt/c/mybizz/scripts/agents-from-reference.sh "<full path of the reference file>" "<full path of AGENTS.md or agents.md>"
 ```
 
    Use the file name that exists. If neither exists, use `AGENTS.md`.
-3. In a documentation repository the files are committed with the other documents (`commit-all.sh`). In a code repository the developer commits them.
+3. The files are committed with the other documents (`commit-all.sh`).
 
 ### Step 8 — Report
 
@@ -115,6 +112,6 @@ Say what was written, what was left unchanged, and the exact terminal line of St
 ## Section 2 — Completion statuses
 
 - **DONE** — files written, approved, and the copy line handed over.
-- **BLOCKED** — the folder is not a covered project, the specification is missing, or the Anvil code repository does not exist (Step 2). State what is needed.
+- **BLOCKED** — the folder is not a covered project, the specification is missing, or the documentation repository does not exist (Step 2). State what is needed.
 - **PERMISSION_REQUIRED** — a policy blocked an action. State the exact block and the grant line.
 - **CANCELLED** — the developer declined at the presentation. Nothing was written.
